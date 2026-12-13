@@ -1,18 +1,22 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: my-test-deployment
+  name: deployment-controller
 spec:
   selector:
     matchLabels:
-      app: my-test
+      app: os-project
   replicas: 3
   template:
     metadata:
-      name: my-test
+      name: pod-stand
       labels:
-        app: my-test
+        app: os-project
     spec:
       containers:
-      - name: my-test
-        image: marawanomar/my_test:latest
+        - name: os-project
+          image: marawanomar/my_test:latest
+          resources:
+            limits:
+              memory: "300Mi"
+              cpu: "1"
