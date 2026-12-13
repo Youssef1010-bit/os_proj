@@ -1,0 +1,18 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: my-test-deployment
+spec:
+  selector:
+    matchLabels:
+      app: my-test
+  replicas: 3
+  template:
+    metadata:
+      name: my-test
+      labels:
+        app: my-test
+    spec:
+      containers:
+      - name: my-test
+        image: marawanomar/my_test:latest
